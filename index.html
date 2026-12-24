@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://aanuj-guptaa.github.io/glyde/">
 <meta name="twitter:card" content="summary">
 <title>Glyde: a free control pad for your Mac trackpad</title>
-<meta name="claude:search" content="Product website for free Mac apps made by Anuj Gupta, featuring Glyde, which turns a MacBook trackpad into a control pad while you hold a key. An animated laptop shows the trackpad edges changing volume and brightness, a try-it trackpad works with the mouse, and sections cover per-app layouts, settings, privacy, plans, more apps and a FAQ. Cobalt and glass look, like a modern app landing page.">
+<meta name="claude:search" content="Product website for free Mac apps made by anuj, featuring Glyde, which turns a MacBook trackpad into a control pad while you hold a key. An animated laptop shows the trackpad edges changing volume and brightness, a try-it trackpad works with the mouse, and sections cover per-app layouts, settings, privacy, plans, more apps and a FAQ. Cobalt and glass look, like a modern app landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -359,7 +359,7 @@ footer a{text-decoration:none}
 <header class="hero band" style="padding-bottom:clamp(40px,6vw,72px)">
   <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="#top" id="top"><svg class="mark"><use href="#logo"/></svg><span id="brandName">Anuj Gupta</span></a>
+      <a class="brand" href="#top" id="top"><svg class="mark"><use href="#logo"/></svg><span id="brandName">anuj</span></a>
       <div class="links">
         <a href="#how">How it works</a>
         <a href="#layouts">App layouts</a>
@@ -577,7 +577,7 @@ footer a{text-decoration:none}
 </main>
 
 <footer>
-  <a class="brand" href="#top" style="color:var(--ink)"><svg class="mark" style="width:26px;height:26px"><use href="#logo"/></svg><span class="brandName2">Made by Anuj Gupta</span></a>
+  <a class="brand" href="#top" style="color:var(--ink)"><svg class="mark" style="width:26px;height:26px"><use href="#logo"/></svg><span class="brandName2">anuj</span></a>
   <span class="sp"></span>
   <a href="#apps">Apps</a><a href="#faq">FAQ</a><a href="#download">Download</a><a class="gh-link" href="#">GitHub</a>
   <span id="year"></span>
@@ -589,7 +589,7 @@ footer a{text-decoration:none}
    EDIT HERE: site name, download link and the list of apps.
    To add an app, add an object to APPS. Leave url empty until it has a page.
    ================================================================ */
-const SITE_NAME = "Anuj Gupta";
+const SITE_NAME = "anuj";
 const GITHUB_URL = "https://github.com/aanuj-guptaa/glyde";
 const DOWNLOAD_URL = GITHUB_URL + "/releases/latest/download/Glyde.dmg";   // empty shows "Coming soon"
 const VERSION = "0.9";
@@ -636,7 +636,7 @@ document.documentElement.classList.add("js");
 
 /* ---------- names, download, footer ---------- */
 $("brandName").textContent = SITE_NAME;
-document.querySelectorAll(".brandName2").forEach(e => e.textContent = "Made by " + SITE_NAME);
+document.querySelectorAll(".brandName2").forEach(e => e.textContent = SITE_NAME);
 $("year").textContent = "© " + new Date().getFullYear() + " " + SITE_NAME;
 document.querySelectorAll(".dl-link").forEach(a => {
   // The button at the top scrolls to the download section, so people see the first-time steps.
