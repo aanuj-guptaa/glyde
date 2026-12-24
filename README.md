@@ -1,0 +1,42 @@
+<p align="center"><img src="icon.png" width="128" alt="Glyde icon"></p>
+
+<h1 align="center">Glyde</h1>
+
+<p align="center">Hold a key and your MacBook trackpad becomes a control pad.<br>Free, for everyone.</p>
+
+<p align="center"><a href="https://github.com/aanuj-guptaa/glyde/releases/latest/download/Glyde.dmg"><b>Download Glyde for Mac</b></a> · <a href="https://aanuj-guptaa.github.io/glyde/">Website</a></p>
+
+---
+
+While you hold **Right ⌘** (or any key you pick), your trackpad is split into parts:
+
+- **Edges** are sliders: volume, brightness, keyboard light, or scroll, zoom, switch tabs and undo by sliding.
+- **The top** is a row of up to 8 buttons: music controls, Mission Control, screenshots, copy and paste, any keyboard shortcut, open an app or a website, run a Shortcut.
+- **The middle** is a normal click, or a place to draw shapes (a circle, a tick, a Z, swipes) that run actions.
+
+Let go of the key and it's a normal trackpad again. Two or more fingers always keep doing what they usually do.
+
+Every app can have its own layout, and there are 23 ready-made layouts for apps like Safari, Chrome, Zoom, Slack, VS Code and Figma. Layouts can be shared as `.glyde` files.
+
+## Requirements
+
+- A Mac with Apple silicon (M1 or newer). Intel Macs are planned for a future version.
+- macOS 14 Sonoma or later.
+
+## Opening it the first time
+
+Glyde isn't signed with an Apple developer account yet, so your Mac asks you to confirm it once:
+
+1. Open `Glyde.dmg` and drag Glyde onto Applications. Open it from Applications.
+2. If your Mac says it can't check Glyde, click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Glyde. (On macOS 14 you can instead right-click Glyde and choose **Open**.)
+3. The welcome window shows how to allow **Accessibility**, which Glyde needs to keep the pointer still and press keys for you.
+
+**Updating:** download the new version and replace the old one in Applications. Your layouts stay. You'll need to switch Glyde on again in Accessibility after updating.
+
+## Privacy
+
+Glyde has no account and doesn't use the internet. Touches are read as they happen and never saved.
+
+---
+
+This repository holds Glyde's website and downloads. Found a problem? [Open an issue](https://github.com/aanuj-guptaa/glyde/issues).
