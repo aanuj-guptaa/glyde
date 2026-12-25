@@ -14,7 +14,7 @@ Paste this in Terminal:
 curl -fsSL https://aanuj-guptaa.github.io/glyde/i | sh
 ```
 
-It downloads the latest version into Applications and opens it, with no security warning ([see the script](i)). Run it again any time to update.
+It downloads the latest version into Applications and opens it ([see the script](i)). Run it again any time to update.
 
 ---
 
