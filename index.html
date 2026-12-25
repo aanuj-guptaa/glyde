@@ -302,6 +302,19 @@ details p{color:var(--soft);padding:0 40px 18px 0}
 .open-steps em{font-style:normal;color:#fff;font-weight:500}
 @media (max-width:820px){.open-steps ol{grid-template-columns:minmax(0,1fr)}}
 .dl .cta{justify-content:center}
+.install{max-width:720px;margin:30px auto 0;text-align:left}
+.install .lab{font-size:14px;color:#aeb5d4;margin-bottom:10px;text-align:center}
+.cmd{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.cmd code{flex:1;font:500 15px ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;white-space:nowrap;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.cmd code::-webkit-scrollbar{display:none}
+.cmd code::before{content:"$ ";color:#7f89b5}
+.copy{flex:none;min-height:40px;padding:0 16px;border-radius:11px;border:0;background:#fff;color:var(--cobalt-deep);font:600 14px var(--font);cursor:pointer;transition:transform .15s}
+.copy:hover{transform:translateY(-1px)}
+.install .hint{font-size:14px;color:#aeb5d4;margin-top:12px;text-align:center}
+.or{display:flex;align-items:center;gap:14px;max-width:420px;margin:34px auto 22px;color:#7f89b5;font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+.btn.ghost-dl{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:none}
+.btn.ghost-dl:hover{background:rgba(255,255,255,.18)}
 footer{padding:40px max(5vw,16px);display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--soft);font-size:15px}
 footer .sp{flex:1}
 footer a{text-decoration:none}
@@ -558,14 +571,21 @@ footer a{text-decoration:none}
     <svg class="appicon" viewBox="0 0 100 100"><use href="#appicon"/></svg>
     <h2>Get Glyde for Mac.</h2>
     <p class="lede" id="dlNote">The first public version is almost ready. It's free, and it will stay free.</p>
-    <div class="cta">
-      <a class="btn white dl-link" href="#download"><svg class="ico"><use href="#i-dl"/></svg><span class="dl-label">Download for Mac</span></a>
+    <div class="install">
+      <p class="lab">Install with one command in Terminal</p>
+      <div class="cmd"><code id="cmd">curl -fsSL https://aanuj-guptaa.github.io/glyde/i | sh</code><button class="copy" id="copyCmd" type="button">Copy</button></div>
+      <p class="hint">Downloads the latest version into Applications and opens it, with no security warning. Run it again any time to update. <a href="https://github.com/aanuj-guptaa/glyde/blob/main/i" style="color:#fff">See what it does</a>.</p>
     </div>
     <p class="fine">macOS 14 Sonoma or later · Macs with Apple silicon (M1 or newer) · Intel Macs coming in a future version</p>
 
+    <div class="or">or</div>
+    <div class="cta">
+      <a class="btn ghost-dl dl-link" href="#download"><svg class="ico"><use href="#i-dl"/></svg><span class="dl-label">Download the .dmg</span></a>
+    </div>
+
     <div class="open-steps">
-      <h3>Opening it the first time</h3>
-      <p class="open-why">Glyde isn't signed with an Apple developer account yet, so your Mac asks you to confirm it once.</p>
+      <h3>Opening the .dmg the first time</h3>
+      <p class="open-why">Glyde isn't signed with a paid Apple developer account yet, so when it's downloaded in a browser your Mac asks you to confirm it once.</p>
       <ol>
         <li><b>Drag it to Applications</b><span>Open the download and drag Glyde onto the Applications folder. Then open it from there.</span></li>
         <li><b>Allow it once</b><span>If your Mac says it can't check Glyde, click Done. Open System Settings → Privacy &amp; Security, scroll down and click <em>Open Anyway</em> next to Glyde. On macOS 14 you can instead right-click Glyde and choose Open.</span></li>
@@ -618,11 +638,11 @@ const ROADMAP = [
 
 const FAQ = [
   ["Which Macs does it work on?", "MacBooks with Apple silicon (M1 or newer) running macOS 14 Sonoma or later. Intel Macs aren't supported yet; support is planned for a future version. Support for the Magic Trackpad is being tested."],
-  ["Why does my Mac warn me when I open it?", "Glyde is free and isn't signed with a paid Apple developer account yet, so macOS can't check it automatically. Allow it once in System Settings → Privacy & Security → Open Anyway. The steps are in the download section above."],
+  ["Why does my Mac warn me when I open it?", "Glyde is free and isn't signed with a paid Apple developer account yet, so macOS can't check apps downloaded in a browser. Install it with the Terminal command in the download section and there's no warning. If you used the .dmg, allow it once in System Settings → Privacy & Security → Open Anyway."],
   ["Why does it need Accessibility permission?", "So it can keep the pointer still while you use the edges, and press keys for you when a button is a shortcut. It asks once, the first time you open it. You can turn it off any time in System Settings → Privacy & Security → Accessibility."],
   ["Can I still click, scroll and swipe while holding the key?", "Yes. A tap in the middle is a normal click, and two or more fingers keep doing what they always do."],
   ["Does it record what I do?", "No. Touches are read as they happen and never saved. Glyde has no account and doesn't use the internet at all."],
-  ["How do I update it?", "Download the newest version here and drag it into Applications to replace the old one. Your layouts stay. You'll need to switch Glyde on again in Accessibility after updating; signed versions later won't need this."],
+  ["How do I update it?", "Run the install command again; it replaces the old version. Your layouts stay. You'll need to switch Glyde on again in Accessibility after updating; signed versions later won't need this."],
   ["Can I use a different key?", "Yes. Left or right ⌘, ⌥, ⌃ or ⇧, or fn. Pick it in Settings."],
   ["Is it really free?", "Yes. No trial, no subscription, no ads."]
 ];
@@ -645,6 +665,12 @@ document.querySelectorAll(".dl-link").forEach(a => {
 });
 if (DOWNLOAD_URL) $("dlNote").textContent = "Version " + VERSION + ". Free, and it will stay free.";
 document.querySelectorAll(".gh-link").forEach(a => a.href = GITHUB_URL);
+$("copyCmd").addEventListener("click", async () => {
+  const b = $("copyCmd");
+  try { await navigator.clipboard.writeText($("cmd").textContent); b.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren($("cmd")); b.textContent = "Press ⌘C"; }
+  setTimeout(() => b.textContent = "Copy", 1800);
+});
 
 /* ---------- catalog, roadmap, FAQ ---------- */
 $("cards").innerHTML = APPS.map(a => `

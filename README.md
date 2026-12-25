@@ -4,7 +4,17 @@
 
 <p align="center">Hold a key and your MacBook trackpad becomes a control pad.<br>Free, for everyone.</p>
 
-<p align="center"><a href="https://github.com/aanuj-guptaa/glyde/releases/latest/download/Glyde.dmg"><b>Download Glyde for Mac</b></a> · <a href="https://aanuj-guptaa.github.io/glyde/">Website</a></p>
+<p align="center"><a href="https://aanuj-guptaa.github.io/glyde/">Website</a> · <a href="https://github.com/aanuj-guptaa/glyde/releases/latest/download/Glyde.dmg">Download the .dmg</a></p>
+
+## Install
+
+Paste this in Terminal:
+
+```
+curl -fsSL https://aanuj-guptaa.github.io/glyde/i | sh
+```
+
+It downloads the latest version into Applications and opens it, with no security warning ([see the script](i)). Run it again any time to update.
 
 ---
 
@@ -23,15 +33,14 @@ Every app can have its own layout, and there are 23 ready-made layouts for apps 
 - A Mac with Apple silicon (M1 or newer). Intel Macs are planned for a future version.
 - macOS 14 Sonoma or later.
 
-## Opening it the first time
+## Using the .dmg instead
 
-Glyde isn't signed with an Apple developer account yet, so your Mac asks you to confirm it once:
+Glyde isn't signed with a paid Apple developer account yet, so when it's downloaded in a browser your Mac asks you to confirm it once:
 
 1. Open `Glyde.dmg` and drag Glyde onto Applications. Open it from Applications.
-2. If your Mac says it can't check Glyde, click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Glyde. (On macOS 14 you can instead right-click Glyde and choose **Open**.)
-3. The welcome window shows how to allow **Accessibility**, which Glyde needs to keep the pointer still and press keys for you.
+2. If your Mac says it can't check Glyde, click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Glyde.
 
-**Updating:** download the new version and replace the old one in Applications. Your layouts stay. You'll need to switch Glyde on again in Accessibility after updating.
+Either way, the welcome window then shows how to allow **Accessibility**, which Glyde needs to keep the pointer still and press keys for you. After an update, switch Glyde off and on again there. Your layouts stay.
 
 ## Privacy
 
