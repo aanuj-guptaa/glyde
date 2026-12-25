@@ -372,7 +372,7 @@ footer a{text-decoration:none}
 <header class="hero band" style="padding-bottom:clamp(40px,6vw,72px)">
   <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="#top" id="top"><svg class="mark"><use href="#logo"/></svg><span id="brandName">anuj</span></a>
+      <a class="brand" href="#top" id="top"><svg class="mark" viewBox="0 0 100 100"><use href="#appicon"/></svg><span>Glyde</span></a>
       <div class="links">
         <a href="#how">How it works</a>
         <a href="#layouts">App layouts</a>
@@ -654,7 +654,6 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
 /* ---------- names, download, footer ---------- */
-$("brandName").textContent = SITE_NAME;
 document.querySelectorAll(".brandName2").forEach(e => e.textContent = SITE_NAME);
 $("year").textContent = "© " + new Date().getFullYear() + " " + SITE_NAME;
 document.querySelectorAll(".dl-link").forEach(a => {
