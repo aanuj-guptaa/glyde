@@ -44,7 +44,11 @@ Either way, the welcome window then shows how to allow **Accessibility**, which 
 
 ## Privacy
 
-Glyde has no account and doesn't use the internet. Touches are read as they happen and never saved.
+Glyde has no account. Touches are read as they happen and never saved. The only thing it does online is ask GitHub whether there's a new version (a few times a day), which you can turn off in Settings → General.
+
+## Updates
+
+When a new version is out, Glyde shows a notification. Click it to see what's new, then **Update and Reopen**.
 
 ---
 

@@ -403,12 +403,12 @@ footer a{text-decoration:none}
             <div class="hud" id="hud">
               <div class="readout glass"><svg><use id="roIcon" href="#i-hand"/></svg><span id="roText">Glyde</span><em id="roVal"></em></div>
               <div class="slab glass">
-                <div class="pill" id="pL"><i id="fL"></i><svg><use href="#i-sun"/></svg></div>
+                <div class="pill" id="pL"><i id="fL"></i><svg><use href="#i-vol"/></svg></div>
                 <div class="mid">
                   <div class="btns" id="hb"><span><svg><use href="#i-prev"/></svg></span><span><svg><use href="#i-play"/></svg></span><span><svg><use href="#i-next"/></svg></span></div>
                   <div class="click"><span><svg><use href="#i-cur"/></svg></span></div>
                 </div>
-                <div class="pill" id="pR"><i id="fR"></i><svg><use href="#i-vol"/></svg></div>
+                <div class="pill" id="pR"><i id="fR"></i><svg><use href="#i-sun"/></svg></div>
               </div>
             </div>
             <div class="dim" id="dim"></div>
@@ -453,19 +453,19 @@ footer a{text-decoration:none}
         <span class="tp-note" id="tpNote">Click to hold, or press and hold ⌘ on your keyboard. Then drag on the pad.</span>
       </div>
       <div class="big off" id="big" role="application" aria-label="Practice trackpad: drag on the edges, tap the top buttons">
-        <div class="area a-l" id="aL"><div class="lvl" id="lvlL"></div><span class="lab">Brightness</span></div>
+        <div class="area a-l" id="aL"><div class="lvl" id="lvlL"></div><span class="lab">Volume</span></div>
         <div class="area a-t" id="aT">
           <span class="b"><svg><use href="#i-prev"/></svg></span>
           <span class="b"><svg><use href="#i-play"/></svg></span>
           <span class="b"><svg><use href="#i-next"/></svg></span>
         </div>
         <div class="area a-m" id="aM">Middle: a normal click</div>
-        <div class="area a-r" id="aR"><div class="lvl" id="lvlR"></div><span class="lab">Volume</span></div>
+        <div class="area a-r" id="aR"><div class="lvl" id="lvlR"></div><span class="lab">Brightness</span></div>
         <div class="tdot" id="tdot"></div>
       </div>
       <div class="meters">
-        <div class="meter">Brightness <b id="mB">70%</b><div class="track"><i id="tB" style="width:70%"></i></div></div>
         <div class="meter">Volume <b id="mV">45%</b><div class="track"><i id="tV" style="width:45%"></i></div></div>
+        <div class="meter">Brightness <b id="mB">70%</b><div class="track"><i id="tB" style="width:70%"></i></div></div>
         <div class="meter">Last button <b id="mP">—</b></div>
       </div>
     </div>
@@ -506,12 +506,12 @@ footer a{text-decoration:none}
       <div class="main">
         <div class="hd"><span class="ai"><svg><use href="#i-hand"/></svg></span><div><b>Everything</b><span>Used in every app that doesn't have its own layout.</span></div></div>
         <div class="pic">
-          <div><span><svg class="s"><use href="#i-sun"/></svg>Brightness</span></div>
+          <div><span><svg class="s"><use href="#i-vol"/></svg>Volume</span></div>
           <div class="col">
             <div class="t"><i><svg><use href="#i-prev"/></svg></i><i><svg><use href="#i-play"/></svg></i><i><svg><use href="#i-next"/></svg></i></div>
             <div class="m"><span><svg class="s"><use href="#i-cur"/></svg>Click</span></div>
           </div>
-          <div><span><svg class="s"><use href="#i-vol"/></svg>Volume</span></div>
+          <div><span><svg class="s"><use href="#i-sun"/></svg>Brightness</span></div>
         </div>
         <div class="list">
           <div><span class="ri"><svg><use href="#i-prev"/></svg></span>Previous<span class="sp"></span><span class="ctl">‹ › ⊖</span></div>
@@ -611,7 +611,7 @@ footer a{text-decoration:none}
 const SITE_NAME = "anuj";
 const GITHUB_URL = "https://github.com/aanuj-guptaa/glyde";
 const DOWNLOAD_URL = GITHUB_URL + "/releases/latest/download/Glyde.dmg";   // empty shows "Coming soon"
-const VERSION = "0.9.1";
+const VERSION = "0.9.2";
 
 const APPS = [
   {
@@ -632,8 +632,9 @@ const ROADMAP = [
   ["done",  "Ready",  "More sliders", "Keyboard light, scrolling, zoom, switching tabs, and undo and redo by sliding."],
   ["done",  "Ready",  "Ready-made layouts", "23 layouts for popular apps like Chrome, Zoom, Slack and VS Code, and share yours as a file."],
   ["done",  "Ready",  "Draw shapes", "Draw a circle, a tick, a Z or a swipe in the middle to run an action."],
+  ["done",  "Ready",  "Update notifications", "Glyde tells you when a new version is out, shows what's new, and updates itself with one click."],
   ["later", "Later",  "Intel Macs", "Glyde runs on Macs with Apple silicon today. Support for Intel Macs is planned."],
-  ["later", "Later",  "Signed by Apple, with automatic updates", "No more confirming it the first time, and new versions arrive by themselves."]
+  ["later", "Later",  "Signed by Apple", "No more confirming it the first time, and no switching Accessibility back on after updates."]
 ];
 
 const FAQ = [
@@ -641,8 +642,8 @@ const FAQ = [
   ["Why does my Mac warn me when I open it?", "Glyde is free and isn't signed with a paid Apple developer account yet, so macOS can't check apps downloaded in a browser. Install it with the Terminal command in the download section and there's no warning. If you used the .dmg, allow it once in System Settings → Privacy & Security → Open Anyway."],
   ["Why does it need Accessibility permission?", "So it can keep the pointer still while you use the edges, and press keys for you when a button is a shortcut. It asks once, the first time you open it. You can turn it off any time in System Settings → Privacy & Security → Accessibility."],
   ["Can I still click, scroll and swipe while holding the key?", "Yes. A tap in the middle is a normal click, and two or more fingers keep doing what they always do."],
-  ["Does it record what I do?", "No. Touches are read as they happen and never saved. Glyde has no account and doesn't use the internet at all."],
-  ["How do I update it?", "Run the install command again; it replaces the old version. Your layouts stay. You'll need to switch Glyde on again in Accessibility after updating; signed versions later won't need this."],
+  ["Does it record what I do?", "No. Touches are read as they happen and never saved. Glyde has no account. The only thing it does online is ask GitHub whether there's a new version, which you can turn off in Settings."],
+  ["How do I update it?", "Glyde tells you when a new version is out and shows what's new. Click Update and it installs and reopens by itself. You can also run the install command again. Your layouts stay. You'll need to switch Glyde on again in Accessibility after updating; signed versions later won't need this."],
   ["Can I use a different key?", "Yes. Left or right ⌘, ⌥, ⌃ or ⇧, or fn. Pick it in Settings."],
   ["Is it really free?", "Yes. No trial, no subscription, no ads."]
 ];
@@ -714,8 +715,8 @@ const track = {
   key: [[0,0],[700,1],[11200,0]],
   fx:  [[1200,.9],[2900,.9],[3300,null],[3700,.5],[4900,.5],[5300,null],[5700,.66],[6600,.66],[6900,null],[7300,.1],[9800,.1],[10200,null]],
   fy:  [[1200,.82],[2900,.28],[3300,null],[3700,.12],[4900,.12],[5300,null],[5700,.12],[6600,.12],[6900,null],[7300,.35],[8500,.8],[9800,.45],[10200,null]],
-  vol: [[0,.3],[1200,.3],[2900,.82],[LOOP,.82]],
-  bri: [[0,.85],[7300,.85],[8500,.3],[9800,.68],[LOOP,.68]],
+  bri: [[0,.55],[1200,.55],[2900,.92],[LOOP,.92]],
+  vol: [[0,.7],[7300,.7],[8500,.25],[9800,.6],[LOOP,.6]],
   press: [[0,-1],[4800,1],[5050,-1],[6500,2],[6750,-1]]
 };
 const ease = t => t < .5 ? 2*t*t : 1 - (-2*t + 2)**2 / 2;
@@ -746,16 +747,16 @@ function frame(t) {
   const zone = !touching ? null : x < .18 ? "l" : x > .82 ? "r" : y < .24 ? "t" : "m";
   const hov = zone === "t" ? Math.min(2, Math.max(0, Math.floor((x - .18) / .64 * 3))) : -1;
 
-  fL.style.height = `calc(${bri * 100}% - 1.1cqw)`;
-  fR.style.height = `calc(${vol * 100}% - 1.1cqw)`;
+  fL.style.height = `calc(${vol * 100}% - 1.1cqw)`;
+  fR.style.height = `calc(${bri * 100}% - 1.1cqw)`;
   dim.style.opacity = ((1 - bri) * .45).toFixed(3);
   pL.classList.toggle("lit", zone === "l"); pR.classList.toggle("lit", zone === "r");
   zl.classList.toggle("lit", zone === "l"); zr.classList.toggle("lit", zone === "r"); zt.classList.toggle("lit", zone === "t");
   hb.forEach((b, i) => { b.classList.toggle("hov", i === hov || i === press); b.classList.toggle("press", i === press); });
 
   let icon = "#i-hand", text = "Glyde", val = "";
-  if (zone === "l") { icon = "#i-sun"; text = "Brightness"; val = Math.round(bri * 100) + "%"; }
-  else if (zone === "r") { icon = "#i-vol"; text = "Volume"; val = Math.round(vol * 100) + "%"; }
+  if (zone === "l") { icon = "#i-vol"; text = "Volume"; val = Math.round(vol * 100) + "%"; }
+  else if (zone === "r") { icon = "#i-sun"; text = "Brightness"; val = Math.round(bri * 100) + "%"; }
   else if (zone === "t") { icon = ["#i-prev","#i-play","#i-next"][hov]; text = ["Previous","Play/Pause","Next"][hov]; }
   else if (press >= 0) { icon = ["#i-prev","#i-play","#i-next"][press]; text = ["Previous","Play/Pause","Next"][press]; }
   if (icon !== last.icon) roIcon.setAttribute("href", icon);
@@ -765,7 +766,7 @@ function frame(t) {
 }
 
 if (reduce) {
-  frame(2600); // a still frame: volume being raised
+  frame(2600); // a still frame: brightness being raised
 } else {
   let start = performance.now(), visible = true;
   const heroWatch = new IntersectionObserver(e => { visible = e[0].isIntersecting; });
@@ -783,7 +784,7 @@ if (reduce) {
 const big = $("big"), hold = $("hold"), dot = $("tdot");
 const btns = [...$("aT").children], names = ["Previous", "Play/Pause", "Next"];
 const areas = {l: $("aL"), r: $("aR"), t: $("aT"), m: $("aM")};
-let held = false, latched = false, g = null, val = {l: .7, r: .45};
+let held = false, latched = false, g = null, val = {l: .45, r: .7};
 
 function setHeld(on) {
   held = on;
@@ -793,8 +794,8 @@ function setHeld(on) {
 }
 function paint() {
   $("lvlL").style.height = (val.l * 92) + "%"; $("lvlR").style.height = (val.r * 92) + "%";
-  $("mB").textContent = Math.round(val.l * 100) + "%"; $("tB").style.width = val.l * 100 + "%";
-  $("mV").textContent = Math.round(val.r * 100) + "%"; $("tV").style.width = val.r * 100 + "%";
+  $("mV").textContent = Math.round(val.l * 100) + "%"; $("tV").style.width = val.l * 100 + "%";
+  $("mB").textContent = Math.round(val.r * 100) + "%"; $("tB").style.width = val.r * 100 + "%";
 }
 paint();
 
@@ -850,7 +851,7 @@ big.addEventListener("pointercancel", end);
    PER-APP LAYOUTS (examples you can set up today)
    ================================================================ */
 const LAYOUTS = [
-  {name: "Everything", about: "Used everywhere else. Music controls on top, brightness and volume on the edges.",
+  {name: "Everything", about: "Used everywhere else. Music controls on top, volume and brightness on the edges.",
    buttons: [["i-prev","Previous"],["i-play","Play/Pause"],["i-next","Next"]]},
   {name: "Safari", about: "Browse without reaching for the toolbar.",
    buttons: [["i-back","Back"],["i-reload","Reload"],["i-fwd","Forward"],["⌘T","New tab"],["⌘W","Close tab"]]},
@@ -872,13 +873,13 @@ function showLayout(i) {
   [...tabs.children].forEach((t, j) => t.setAttribute("aria-selected", j === i));
   const l = LAYOUTS[i];
   mini.innerHTML = `
-    <div class="edge glass"><span>Brightness</span><svg><use href="#i-sun"/></svg></div>
+    <div class="edge glass"><span>Volume</span><svg><use href="#i-vol"/></svg></div>
     <div class="c">
       <div class="row2">${l.buttons.map(([ic, label], j) => `
         <div class="k" style="animation-delay:${j * 70}ms"><i class="glass">${ic.startsWith("i-") ? `<svg><use href="#${ic}"/></svg>` : esc(ic)}</i>${esc(label)}</div>`).join("")}</div>
       <div class="mid2">Click</div>
     </div>
-    <div class="edge glass"><span>Volume</span><svg><use href="#i-vol"/></svg></div>`;
+    <div class="edge glass"><span>Brightness</span><svg><use href="#i-sun"/></svg></div>`;
   copy.innerHTML = `<h3>${esc(l.name)}</h3><p>${esc(l.about)}</p>
     <ul>${l.buttons.map(([ic, label]) => `<li><b>${ic.startsWith("i-") ? "Built in" : esc(ic)}</b><span>${esc(label)}</span></li>`).join("")}</ul>
     <p class="sample">${i === 0 ? "This is Glyde's starting layout." : "An example layout. Shortcut buttons like these can be recorded in Settings."}</p>`;
