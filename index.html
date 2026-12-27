@@ -401,7 +401,7 @@ footer a{text-decoration:none}
           <a class="btn white dl-link" href="#download"><svg class="ico"><use href="#i-dl"/></svg><span class="dl-label">Download for Mac</span></a>
           <a class="btn ghost" href="#how">Try it here</a>
         </div>
-        <p class="fine">Free · macOS 14 or later · Macs with Apple silicon · No account</p>
+        <p class="fine">Free · <a class="src-link" href="https://github.com/aanuj-guptaa/glyde-source" style="color:inherit">Open source</a> · macOS 14 or later · Macs with Apple silicon · No account</p>
       </div>
 
       <figure class="mac" aria-label="Animated MacBook: holding the right Command key and sliding a finger on the trackpad edges changes volume and brightness on screen" style="margin:0">
@@ -539,12 +539,12 @@ footer a{text-decoration:none}
     <div class="zero rv">$0<small>Not a trial. Not a subscription.</small></div>
     <div class="rv">
       <h2>Good tools shouldn't cost a day's pay.</h2>
-      <p class="lede" style="margin-top:18px">Paid apps that do this cost about twenty dollars. Glyde is free, for anyone who wants it, and so is everything else made here.</p>
+      <p class="lede" style="margin-top:18px">Paid apps that do this cost about twenty dollars. Glyde is free and open source, for anyone who wants it, and so is everything else made here.</p>
       <div class="promise">
         <div><b>No account</b><span>Download it and open it. That's all.</span></div>
         <div><b>Stays on your Mac</b><span>Touches are read as they happen and never saved or sent anywhere.</span></div>
         <div><b>One permission</b><span>Accessibility, so it can hold the pointer still and press keys for you.</span></div>
-        <div><b>Small and native</b><span>Written in Swift for macOS. A few megabytes.</span></div>
+        <div><b>Open source</b><span>Every line of code is <a class="src-link" href="https://github.com/aanuj-guptaa/glyde-source" style="color:inherit">public on GitHub</a>, so anyone can check exactly what it does.</span></div>
       </div>
     </div>
   </div>
@@ -599,7 +599,7 @@ footer a{text-decoration:none}
       <div class="cmd"><code id="cmd">curl -fsSL https://aanuj-guptaa.github.io/glyde/i | sh</code><button class="copy" id="copyCmd" type="button">Copy</button></div>
       <p class="hint">Downloads the latest version into Applications and opens it. Run it again any time to update. <a href="https://github.com/aanuj-guptaa/glyde/blob/main/i" style="color:#fff">See what it does</a>.</p>
     </div>
-    <p class="fine">macOS 14 Sonoma or later · Macs with Apple silicon (M1 or newer) · Intel Macs coming in a future version</p>
+    <p class="fine">macOS 14 Sonoma or later · Macs with Apple silicon (M1 or newer) · Intel Macs coming in a future version<br>Open source under the MIT license · <a class="src-link" href="https://github.com/aanuj-guptaa/glyde-source" style="color:#fff">Read the code</a></p>
 
     <div class="or">or</div>
     <div class="cta">
@@ -621,7 +621,7 @@ footer a{text-decoration:none}
 
 <footer>
   <span class="sp"></span>
-  <a href="#apps">Apps</a><a href="#faq">FAQ</a><a class="fb-foot" href="#feedback" hidden>Feedback</a><a href="#download">Download</a><a class="gh-link" href="#">GitHub</a>
+  <a href="#apps">Apps</a><a href="#faq">FAQ</a><a class="fb-foot" href="#feedback" hidden>Feedback</a><a href="#download">Download</a><a class="src-link" href="https://github.com/aanuj-guptaa/glyde-source">Source code</a>
   <span id="year"></span>
 </footer>
 
@@ -632,7 +632,8 @@ footer a{text-decoration:none}
    To add an app, add an object to APPS. Leave url empty until it has a page.
    ================================================================ */
 const SITE_NAME = "anuj";
-const GITHUB_URL = "https://github.com/aanuj-guptaa/glyde";
+const GITHUB_URL = "https://github.com/aanuj-guptaa/glyde";                 // releases and downloads
+const SOURCE_URL = "https://github.com/aanuj-guptaa/glyde-source";          // the app's code (MIT)
 const DOWNLOAD_URL = GITHUB_URL + "/releases/latest/download/Glyde.dmg";
 const GOATCOUNTER = "glyde";
 const FEEDBACK_EMAIL = "guptaanuj7337@gmail.com";   // shown in the Feedback section; empty hides the section   // GoatCounter site code (xxx in xxx.goatcounter.com). Empty = no visitor stats. No cookies, no personal data.   // empty shows "Coming soon"
@@ -667,9 +668,10 @@ const FAQ = [
   ["Why does my Mac warn me when I open it?", "Glyde is free and isn't signed with a paid Apple developer account yet, so macOS can't check apps downloaded in a browser. Install it with the Terminal command in the download section and there's no warning. If you used the .dmg, allow it once in System Settings → Privacy & Security → Open Anyway."],
   ["Why does it need Accessibility permission?", "So it can keep the pointer still while you use the edges, and press keys for you when a button is a shortcut. It asks once, the first time you open it. You can turn it off any time in System Settings → Privacy & Security → Accessibility."],
   ["Can I still click, scroll and swipe while holding the key?", "Yes. A tap in the middle is a normal click, and two or more fingers keep doing what they always do."],
-  ["Does it record what I do?", "No. Touches are read as they happen and never saved. Glyde has no account. The only thing it does online is ask GitHub whether there's a new version, which you can turn off in Settings."],
+  ["Does it record what I do?", "No. Touches are read as they happen and never saved. Glyde has no account. The only thing it does online is ask GitHub whether there's a new version, which you can turn off in Settings. The code is public, so you can check this yourself."],
   ["How do I update it?", "Glyde tells you when a new version is out and shows what's new. Click Update and it installs and reopens by itself. You can also run the install command again. Your layouts stay. You'll need to switch Glyde on again in Accessibility after updating; signed versions later won't need this."],
   ["Can I use a different key?", "Yes. Left or right ⌘, ⌥, ⌃ or ⇧, or fn. Pick it in Settings."],
+  ["Is it open source?", "Yes. All of Glyde's code is public on GitHub at github.com/aanuj-guptaa/glyde-source under the MIT license. Anyone can read it, check what it does, build it themselves or suggest changes."],
   ["Is it really free?", "Yes. No trial, no subscription, no ads."]
 ];
 
@@ -690,6 +692,7 @@ document.querySelectorAll(".dl-link").forEach(a => {
 });
 if (DOWNLOAD_URL) $("dlNote").textContent = "Version " + VERSION + ". Free, and it will stay free.";
 document.querySelectorAll(".gh-link").forEach(a => a.href = GITHUB_URL);
+document.querySelectorAll(".src-link").forEach(a => a.href = SOURCE_URL);
 $("copyCmd").addEventListener("click", async () => {
   const b = $("copyCmd");
   try { await navigator.clipboard.writeText($("cmd").textContent); b.textContent = "Copied"; }
