@@ -610,7 +610,8 @@ footer a{text-decoration:none}
    ================================================================ */
 const SITE_NAME = "anuj";
 const GITHUB_URL = "https://github.com/aanuj-guptaa/glyde";
-const DOWNLOAD_URL = GITHUB_URL + "/releases/latest/download/Glyde.dmg";   // empty shows "Coming soon"
+const DOWNLOAD_URL = GITHUB_URL + "/releases/latest/download/Glyde.dmg";
+const GOATCOUNTER = "glyde";   // GoatCounter site code (xxx in xxx.goatcounter.com). Empty = no visitor stats. No cookies, no personal data.   // empty shows "Coming soon"
 const VERSION = "0.9.2";
 
 const APPS = [
@@ -671,6 +672,16 @@ $("copyCmd").addEventListener("click", async () => {
   catch { getSelection().selectAllChildren($("cmd")); b.textContent = "Press ⌘C"; }
   setTimeout(() => b.textContent = "Copy", 1800);
 });
+
+/* ---------- visitor stats (GoatCounter: counts page views and download clicks; no cookies, no personal data) ---------- */
+if (GOATCOUNTER) {
+  const gc = document.createElement("script");
+  gc.async = true; gc.src = "https://gc.zgo.at/count.js"; gc.dataset.goatcounter = "https://" + GOATCOUNTER + ".goatcounter.com/count";
+  document.head.appendChild(gc);
+  const ev = (path, title) => { try { window.goatcounter && window.goatcounter.count({ path, title, event: true }); } catch {} };
+  document.querySelectorAll("#download .dl-link").forEach(a => a.addEventListener("click", () => ev("download-dmg", "Downloaded the .dmg")));
+  $("copyCmd").addEventListener("click", () => ev("copy-install-command", "Copied the install command"));
+}
 
 /* ---------- catalog, roadmap, FAQ ---------- */
 $("cards").innerHTML = APPS.map(a => `
