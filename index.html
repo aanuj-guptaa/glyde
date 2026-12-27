@@ -288,6 +288,16 @@ details p{color:var(--soft);padding:0 40px 18px 0}
 .dl{background:var(--night);color:#fff;text-align:center;position:relative;overflow:hidden}
 .dl::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 50% 120%,rgba(80,110,240,.4),transparent 70%),radial-gradient(30% 50% at 50% 115%,rgba(255,120,90,.22),transparent 70%)}
 .dl>*{position:relative}
+.feedback .wrap{text-align:center}
+.feedback h2{margin:0 auto}
+.feedback .lede{margin:16px auto 0}
+.feedback .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn.solid{background:var(--cobalt);color:#fff;box-shadow:0 10px 26px color-mix(in srgb,var(--cobalt) 35%,transparent)}
+.btn.solid:hover{transform:translateY(-2px)}
+.btn.line{background:transparent;color:inherit;border:1px solid var(--line)}
+.btn.line:hover{background:var(--card)}
+.feedback .addr{margin-top:18px;font-size:15px;color:var(--soft)}
+.feedback .addr a{color:inherit}
 .dl .appicon{width:112px;height:112px;margin:0 auto 26px;filter:drop-shadow(0 20px 30px rgba(5,10,80,.45))}
 .dl h2{color:#fff}
 .dl .lede{color:#c3c9e4;margin:16px auto 0}
@@ -565,6 +575,19 @@ footer a{text-decoration:none}
   </div>
 </section>
 
+<!-- ================= FEEDBACK ================= -->
+<section class="band feedback" id="feedback" hidden>
+  <div class="wrap">
+    <h2 class="rv">Tell me what you think.</h2>
+    <p class="lede rv">Glyde is new and I'm building it in the open. Ideas, bugs, a layout you'd like for your favourite app: every email gets read.</p>
+    <div class="cta rv">
+      <a class="btn solid fb-link" data-kind="idea" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/></svg><span>Send feedback</span></a>
+      <a class="btn line fb-link" data-kind="bug" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="6"/><path d="M12 7V4M6 13H3m18 0h-3M7.5 8.5 5 6m11.5 2.5L19 6"/></svg><span>Report a bug</span></a>
+    </div>
+    <p class="addr rv">Or write to <a class="fb-addr" href="#"></a></p>
+  </div>
+</section>
+
 <!-- ================= DOWNLOAD ================= -->
 <section class="band dl" id="download">
   <div class="wrap">
@@ -598,7 +621,7 @@ footer a{text-decoration:none}
 
 <footer>
   <span class="sp"></span>
-  <a href="#apps">Apps</a><a href="#faq">FAQ</a><a href="#download">Download</a><a class="gh-link" href="#">GitHub</a>
+  <a href="#apps">Apps</a><a href="#faq">FAQ</a><a class="fb-foot" href="#feedback" hidden>Feedback</a><a href="#download">Download</a><a class="gh-link" href="#">GitHub</a>
   <span id="year"></span>
 </footer>
 
@@ -611,7 +634,8 @@ footer a{text-decoration:none}
 const SITE_NAME = "anuj";
 const GITHUB_URL = "https://github.com/aanuj-guptaa/glyde";
 const DOWNLOAD_URL = GITHUB_URL + "/releases/latest/download/Glyde.dmg";
-const GOATCOUNTER = "glyde";   // GoatCounter site code (xxx in xxx.goatcounter.com). Empty = no visitor stats. No cookies, no personal data.   // empty shows "Coming soon"
+const GOATCOUNTER = "glyde";
+const FEEDBACK_EMAIL = "guptaanuj7337@gmail.com";   // shown in the Feedback section; empty hides the section   // GoatCounter site code (xxx in xxx.goatcounter.com). Empty = no visitor stats. No cookies, no personal data.   // empty shows "Coming soon"
 const VERSION = "0.9.2";
 
 const APPS = [
@@ -673,6 +697,18 @@ $("copyCmd").addEventListener("click", async () => {
   setTimeout(() => b.textContent = "Copy", 1800);
 });
 
+/* ---------- feedback by email ---------- */
+if (FEEDBACK_EMAIL) {
+  const mail = (subject, body) => "mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  const MAILS = {
+    idea: mail("Glyde feedback", "Hi,\n\nWhat I like:\n\nWhat I'd change or add:\n\nAn app I'd like a layout for:\n\n"),
+    bug: mail("Glyde bug report (version " + VERSION + ")", "Hi,\n\nWhat happened:\n\nWhat I expected:\n\nSteps to make it happen again:\n1.\n2.\n\nMy Mac (Apple menu → About This Mac):\nmacOS version:\nGlyde version: " + VERSION + "\n"),
+  };
+  document.querySelectorAll(".fb-link").forEach(a => a.href = MAILS[a.dataset.kind]);
+  document.querySelectorAll(".fb-addr").forEach(a => { a.href = "mailto:" + FEEDBACK_EMAIL; a.textContent = FEEDBACK_EMAIL; });
+  $("feedback").hidden = false; document.querySelectorAll(".fb-foot").forEach(a => a.hidden = false);
+}
+
 /* ---------- visitor stats (GoatCounter: counts page views and download clicks; no cookies, no personal data) ---------- */
 if (GOATCOUNTER) {
   const gc = document.createElement("script");
@@ -681,6 +717,7 @@ if (GOATCOUNTER) {
   const ev = (path, title) => { try { window.goatcounter && window.goatcounter.count({ path, title, event: true }); } catch {} };
   document.querySelectorAll("#download .dl-link").forEach(a => a.addEventListener("click", () => ev("download-dmg", "Downloaded the .dmg")));
   $("copyCmd").addEventListener("click", () => ev("copy-install-command", "Copied the install command"));
+  document.querySelectorAll(".fb-link").forEach(a => a.addEventListener("click", () => ev("feedback-" + a.dataset.kind, a.dataset.kind === "bug" ? "Opened a bug report email" : "Opened a feedback email")));
 }
 
 /* ---------- catalog, roadmap, FAQ ---------- */
